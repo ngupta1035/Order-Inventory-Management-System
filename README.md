@@ -105,12 +105,73 @@ The application is validated by a comprehensive **32-test JUnit suite**:
 
 ## 👥 Team Contributions
 
-The development of this system was a collaborative effort with specific ownership of core services:
+The OIMS platform is the result of a coordinated effort by a multidisciplinary team. Each member owning a core service while contributing to the overall system stability.
 
-- **Product Service**: Narayani Gupta
-- **Store & Inventory Service**: Priya Chavan
-- **Customer Service**: Vishal Gavali
-- **Order Service**: Samarth Bedare
-- **Shipping Service**: Rohan Kumbhar
+### 1. Vishal Gavali
+**Role:** Customer Service Lead  
+**Module:** Customer Identity & Profile Management
+- **Key Contributions:**
+  - Implemented stateless customer validation logic.
+  - Designed the unified customer profile API schema.
+  - Integrated secure identity verification patterns.
+- **API Endpoints:**
+  - `GET /api/v1/customers` - List all customers
+  - `GET /api/v1/customers/{id}` - Get customer details
+  - `POST /api/v1/customers` - Create profile
+  - `GET /api/v1/customers/validate/{id}` - Verification
+
+### 2. Narayani Gupta
+**Role:** Product Service Lead  
+**Module:** Catalog Management & Search
+- **Key Contributions:**
+  - Developed performance-optimized product filtering engine.
+  - Created a robust catalog management system with brand/size tracking.
+  - Implemented dynamic attribute updates via PATCH.
+- **API Endpoints:**
+  - `GET /api/v1/products` - Filtered product list
+  - `GET /api/v1/products/{id}` - Specification retrieval
+  - `POST /api/v1/products` - Catalog expansion
+  - `PATCH /api/v1/products/{id}` - Attribute updates
+
+### 3. Samarth Bedare
+**Role:** Order Service Lead  
+**Module:** Order Orchestration & Lifecycle
+- **Key Contributions:**
+  - Designed the Atomic Checkout logic for synchronized inventory reduction.
+  - Managed complex state machines for order status transitions.
+  - Implemented comprehensive order history retrieval services.
+- **API Endpoints:**
+  - `GET /api/v1/orders` - Master order log
+  - `POST /api/v1/orders` - Atomic Checkout
+  - `PATCH /api/v1/orders/{id}/status` - Status orchestration
+  - `GET /api/v1/orders/customer/{cid}` - History tracking
+
+### 4. Priya Chavan
+**Role:** Store & Inventory Service Lead  
+**Module:** Global Inventory Management
+- **Key Contributions:**
+  - Implemented multi-store inventory tracking across physical locations.
+  - Developed replenishment logic and atomic stock reduction patterns.
+  - Designed the store search and location services.
+- **API Endpoints:**
+  - `GET /api/v1/stores` - Store locator
+  - `GET /api/v1/inventory/product/{pid}` - Global stock check
+  - `PATCH /api/v1/inventory/add` - Stock replenishment
+  - `PATCH /api/v1/inventory/reduce` - Stock consumption
+
+### 5. Rohan Kumbhar
+**Role:** Shipping Service Lead  
+**Module:** Logistics & Shipment Tracking
+- **Key Contributions:**
+  - Implemented real-time shipment tracking and status events.
+  - Designed delivery status update logic and logistics coordination.
+  - Integrated shipment records with the core order system.
+- **API Endpoints:**
+  - `GET /api/v1/shipments` - Active shipment tracking
+  - `POST /api/v1/shipments` - Shipment initialization
+  - `PATCH /api/v1/shipments/{id}/status` - Carrier status updates
+  - `GET /api/v1/shipments/customer/{cid}` - Delivery history
+
+---
 
 All other core infrastructure (Security, Global Exception Handling, API Gateway patterns, and Cross-Cutting Concerns) were developed collaboratively by the **Entire Team**.
